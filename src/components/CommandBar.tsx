@@ -14,6 +14,7 @@ import CalculateIcon from "@mui/icons-material/Calculate";
 import AssessmentIcon from "@mui/icons-material/Assessment";
 import WorkOutlineIcon from "@mui/icons-material/WorkOutline";
 import ExploreIcon from "@mui/icons-material/Explore";
+import BubbleChartIcon from '@mui/icons-material/BubbleChart';
 import { useAllSymbols } from "@/lib/useAllSymbols";
 import { useRecentSymbols } from "@/lib/useRecentSymbols";
 import { SearchTickerItem } from "@/lib/types";
@@ -76,6 +77,7 @@ const COMMANDS: Command[] = [
     { id: 'pricing', label: 'Option Pricing', description: 'Pricing models and chain analysis', icon: <AttachMoneyIcon />, action: '/options/pricing', keywords: ['pricing', 'option', 'chain', 'price'] },
     { id: 'iv', label: 'Implied Volatility', description: 'IV history and term structure', icon: <ElectricBoltIcon />, action: '/options/iv', keywords: ['iv', 'volatility', 'implied'] },
     { id: 'expected-move', label: 'Expected Move', description: 'Expected price range from options', icon: <CompareArrowsIcon />, action: '/options/expected-move', keywords: ['expected', 'move', 'range'] },
+    { id: 'pricing-distribution', label: 'Pricing Distribution', description: 'Compare option premiums across DTE and strike-distance distributions', icon: <BubbleChartIcon />, action: '/options/price-distribution', keywords: ['pricing', 'distribution'] },
     { id: 'seasonal', label: 'Seasonal', description: 'Historical seasonal trends', icon: <CalendarMonthIcon />, action: '/seasonal', keywords: ['seasonal', 'pattern', 'history'] },
     { id: 'calculator', label: 'Calculator', description: 'Return calculator', icon: <CalculateIcon />, action: '/calculator', keywords: ['calculator', 'return', 'math'] },
     { id: 'reports', label: 'Greeks Report', description: 'Options Greeks report', icon: <AssessmentIcon />, action: '/reports/greeks', keywords: ['greeks', 'report', 'delta', 'gamma'] },

@@ -17,6 +17,7 @@ import ElectricBoltIcon from "@mui/icons-material/ElectricBolt";
 import CompareArrowsIcon from "@mui/icons-material/CompareArrows";
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import AssessmentIcon from "@mui/icons-material/Assessment";
+import BubbleChartIcon from '@mui/icons-material/BubbleChart';
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { green, red } from "@mui/material/colors";
@@ -29,6 +30,7 @@ const QUICK_ACCESS = [
     { label: 'Pricing', description: 'Option chain & pricing', href: '/options/pricing', icon: <AttachMoneyIcon /> },
     { label: 'IV', description: 'Implied volatility', href: '/options/iv', icon: <ElectricBoltIcon /> },
     { label: 'Expected Move', description: 'Price range from options', href: '/options/expected-move', icon: <CompareArrowsIcon /> },
+    { label: 'Price Distribution', description: 'Price range from options', href: '/options/price-distribution', icon: <BubbleChartIcon /> },
     { label: 'Seasonal', description: 'Historical patterns', href: '/seasonal', icon: <CalendarMonthIcon /> },
     { label: 'Reports', description: 'Greeks & analytics', href: '/reports/greeks', icon: <AssessmentIcon /> },
 ];

@@ -6,6 +6,7 @@ import InsightsIcon from "@mui/icons-material/Insights";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 import ElectricBoltIcon from "@mui/icons-material/ElectricBolt";
 import CompareArrowsIcon from "@mui/icons-material/CompareArrows";
+import BubbleChartIcon from '@mui/icons-material/BubbleChart';
 import Link from "next/link";
 import { WidgetGrid } from "@/components/widgets/WidgetGrid";
 import { BullRunSignalChip } from "./BullRunSignalChip";
@@ -17,7 +18,7 @@ const FEATURES = [
     { label: 'Option Pricing', description: 'Pricing models and chain analysis', href: 'options/pricing', icon: <AttachMoneyIcon /> },
     { label: 'Implied Volatility', description: 'IV history and term structure', href: 'options/iv', icon: <ElectricBoltIcon /> },
     { label: 'Expected Move', description: 'Expected price range from options', href: 'options/expected-move', icon: <CompareArrowsIcon /> },
-    { label: 'Pricing Distribution', description: 'Pricing distribution', href: 'options/price-distribution', icon: <CompareArrowsIcon /> },
+    { label: 'Pricing Distribution', description: 'Pricing distribution', href: 'options/price-distribution', icon: <BubbleChartIcon /> },
 ];
 
 export const SymbolOverview = ({ symbol }: { symbol: string }) => {

@@ -222,7 +222,7 @@ export default function OptionsPremiumDistributionChart(props: { data: BubbleCha
         })}
       </Stack>
       <Typography variant="caption" sx={{ textAlign: 'center' }}>
-        Compares current annualized option premium yields against historical distributions for equivalent DTE and strike-distance buckets.
+        Compares current option premium yields against historical distributions for equivalent DTE and strike-distance buckets.
       </Typography>
     </Stack>
   );
