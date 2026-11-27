@@ -17,6 +17,7 @@ const FEATURES = [
     { label: 'Option Pricing', description: 'Pricing models and chain analysis', href: 'options/pricing', icon: <AttachMoneyIcon /> },
     { label: 'Implied Volatility', description: 'IV history and term structure', href: 'options/iv', icon: <ElectricBoltIcon /> },
     { label: 'Expected Move', description: 'Expected price range from options', href: 'options/expected-move', icon: <CompareArrowsIcon /> },
+    { label: 'Pricing Distribution', description: 'Pricing distribution', href: 'options/price-distribution', icon: <CompareArrowsIcon /> },
 ];
 
 export const SymbolOverview = ({ symbol }: { symbol: string }) => {
