@@ -12,7 +12,9 @@
     "devtz": "TZ=utc next dev",
     "build": "prisma migrate deploy && next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
@@ -22,7 +24,7 @@
     "@mui/icons-material": "^7.3.7",
     "@mui/material": "^7.3.6",
     "@mui/material-nextjs": "^7.3.7",
-    "@mui/x-charts": "^8.24.0",
+    "@mui/x-charts": "^9.18.1",
     "@mui/x-data-grid": "^8.24.0",
     "@mui/x-date-pickers": "^8.24.0",
     "@next/third-parties": "^15.3.3",
@@ -38,6 +40,7 @@
     "date-fns": "^4.1.0",
     "dayjs": "^1.11.19",
     "delay": "^7.0.0",
+    "fuse.js": "^7.5.0",
     "he": "^1.2.0",
     "human-format": "^1.2.1",
     "instantsearch.css": "^8.9.0",
@@ -69,7 +72,13 @@
     "yahoo-finance2": "^2.12.3"
   },
   "devDependencies": {
+    "@chromatic-com/storybook": "latest",
     "@perspective-dev/viewer": "^5.2.0",
+    "@storybook/addon-a11y": "^10.6.9",
+    "@storybook/addon-docs": "^10.6.9",
+    "@storybook/addon-onboarding": "^10.6.9",
+    "@storybook/addon-vitest": "^10.6.9",
+    "@storybook/nextjs-vite": "^10.6.9",
     "@types/autosuggest-highlight": "^3.2.3",
     "@types/core-js": "^2.5.8",
     "@types/he": "^1.2.3",
@@ -78,9 +87,16 @@
     "@types/numeral": "^2.0.5",
     "@types/react": "^19.1.9",
     "@types/react-dom": "^19.2.3",
+    "@vitest/browser-playwright": "latest",
+    "@vitest/coverage-v8": "latest",
     "eslint": "^9.39.2",
     "eslint-config-next": "^15.4.5",
+    "eslint-plugin-storybook": "^10.6.9",
+    "playwright": "latest",
     "prisma": "^7.8.0",
-    "typescript": "^5.9.3"
+    "storybook": "^10.6.9",
+    "typescript": "^5.9.3",
+    "vite": "latest",
+    "vitest": "latest"
   }
 }

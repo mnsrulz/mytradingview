@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { BarPlot } from '@mui/x-charts/BarChart';
 import { Box, LinearProgress } from '@mui/material';
 import { OIReportDataResponse } from "@/lib/types";
-import { ChartContainer, ChartsLegend, ChartsXAxis, ChartsYAxis, LinePlot } from '@mui/x-charts';
+import { ChartsContainer, ChartsLegend, ChartsXAxis, ChartsYAxis, LinePlot } from '@mui/x-charts';
 import { fixedCurrencyFormatter, numberCompactFormatter } from "@/lib/formatters";
 import { green, red, yellow } from '@mui/material/colors';
 import { useNotifications } from "@toolpad/core";
@@ -88,7 +88,7 @@ export const SeriesChart = (props: { symbol: string, expirationDates: string[] }
 
     return <Box>
         <h2>Open Interest Report for {symbol}</h2>
-        <ChartContainer
+        <ChartsContainer
             // width={960}
             height={480}
             series={[
@@ -128,6 +128,6 @@ export const SeriesChart = (props: { symbol: string, expirationDates: string[] }
             <ChartsYAxis axisId={'left-axis'} />
             <ChartsYAxis axisId={'right-axis'} />
             <ChartsLegend direction="horizontal" />
-        </ChartContainer>
+        </ChartsContainer>
     </Box>;
 }

@@ -41,3 +41,5 @@ next-env.d.ts
 .vscode/
 
 prisma/generated/
+*storybook.log
+storybook-static
