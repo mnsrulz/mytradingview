@@ -1,7 +1,7 @@
 'use client';
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import OptionsPremiumDistributionChart, { BubbleChartDataType } from "./OptionsPremiumDistributionChart";
-import { runDynamicQuery } from "@/lib/socket";
+import { useDynamicQuery } from "@/lib/useDynamicQuery";
 
 
 export const Wrapper = (props: { symbol: string }) => {
@@ -24,23 +24,6 @@ export const Wrapper = (props: { symbol: string }) => {
 
     return <OptionsPremiumDistributionChart data={finalizedData as any} loading={!done} />
 
-}
-
-const useDynamicQuery = (symbol: string, query: string) => {
-    const [result, setResult] = useState<Record<string, any>[]>([]);
-    const [done, setDone] = useState(false);
-    useEffect(() => {
-        setDone(false);
-        const ac = new AbortController();
-        runDynamicQuery(symbol, query, ac.signal).then((res) => {
-            setResult(res);
-        }).finally(() => {
-            setDone(true);
-        });
-        return () => ac.abort();
-    }, [symbol]);
-
-    return { result, done };
 }
 
 const rawSql = `
