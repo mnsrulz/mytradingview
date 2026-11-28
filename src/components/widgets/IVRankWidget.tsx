@@ -21,6 +21,7 @@ export const IVRankWidget = ({ symbol, lookbackDays }: IVRankWidgetProps) => {
         lookbackDays,
         delta,
         0,
+        0,
         '',
         'delta',
         dte,

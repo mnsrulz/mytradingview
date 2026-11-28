@@ -21,6 +21,7 @@ export const IV30Widget = ({ symbol, lookbackDays }: IV30WidgetProps) => {
         lookbackDays,
         delta,
         0,
+        0,
         '',
         'delta',
         dte,

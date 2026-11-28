@@ -22,7 +22,7 @@ export const Wrapper = (props: { symbol: string }) => {
         })
     }, [result]);
 
-    return <OptionsPremiumDistributionChart data={finalizedData as any} loading={!done} />
+    return <OptionsPremiumDistributionChart data={finalizedData as any} symbol={props.symbol} loading={!done} />
 
 }
 

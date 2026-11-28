@@ -8,6 +8,8 @@ import { ChartsText, useZAxis } from '@mui/x-charts';
 import { useMemo, useState } from 'react';
 import { Slider } from '@mui/material';
 import { OptionPremiumBubbleTooltip } from './Tooltip';
+import { useDialogs } from '@toolpad/core';
+import { HistoryDialog } from './HistoryDialog';
 
 export type BubbleChartDataType = {
   t: string,
@@ -22,11 +24,13 @@ export type BubbleChartDataType = {
 
 const colorCodes = getColorPallete();
 
-export default function OptionsPremiumDistributionChart(props: { data: BubbleChartDataType[], loading: boolean }) {
-  const { loading } = props;
+export default function OptionsPremiumDistributionChart(props: { data: BubbleChartDataType[], loading: boolean, symbol: string }) {
+  const { loading, symbol } = props;
   const finalizedData = props.data;
   const uniqueBuckets = [...new Set(finalizedData.map(k => k.dte))].sort((a, b) => a - b);  //sorted DTE keys
   const maxOtm = Math.ceil((Math.max(...finalizedData.map(k => k.strike_dist)) / 10) * 10);
+
+  const dialogs = useDialogs();
 
   const [otmRange, setOtmRange] = useState<[number, number]>([0, 100]);
 
@@ -61,6 +65,16 @@ export default function OptionsPremiumDistributionChart(props: { data: BubbleCha
       }),
     [finalizedData, otmRange, hiddenDtes],
   );
+
+  const handleItemClick = async (args1:any, args2:any) => {
+    const d = filteredData[args2.dataIndex]
+    await dialogs.open(HistoryDialog, {
+      symbol: symbol,
+      otmPct: d.strike_dist,
+      dte: d.dte,
+      optionType: d.t as 'C' | 'P'
+    })
+  }
 
 
   return (
@@ -142,6 +156,7 @@ export default function OptionsPremiumDistributionChart(props: { data: BubbleCha
             fillOpacity: 0.6,
           },
         }}
+        onItemClick={handleItemClick}
         xAxis={[
           {
             id: 'strike_dist',
@@ -192,7 +207,7 @@ export default function OptionsPremiumDistributionChart(props: { data: BubbleCha
       >
         <ChartsText key='puts' x="25%" y="10%" style={{ textAnchor: 'middle' }} fill="grey" text="PUTS" opacity="0.25" />
         <ChartsText key='calls' x="75%" y="10%" style={{ textAnchor: 'middle' }} fill="grey" text="CALLS" opacity="0.25" />
-                    
+
       </ScatterChart>
       <Stack
         direction="row"
