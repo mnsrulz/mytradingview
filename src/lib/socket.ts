@@ -81,11 +81,12 @@ export type OptionsStatsResponse = {
 // }
 const defaultVoltility: VolatilityResponse = { dt: [], cv: [], pv: [], cp: [], pp: [], cs: [], ps: [], iv30: [], close: [], iv_percentile: [] };
 const defaultOptionsStats: OptionsStatsResponse = { dt: [], cd: [], pd: [], cp: [], pp: [], co: [], po: [], close: [], options_count: [] };
-export const useOptionHistoricalVolatility = (symbol: string, lookbackDays: number, delta: number, strike: number, expiration: string, mode: 'delta' | 'strike' | 'atm', dte: number, expiryMode: 'fixed' | 'rolling') => {
+export const useOptionHistoricalVolatility = (symbol: string, lookbackDays: number, delta: number, strike: number, otmPct: number, expiration: string, mode: 'delta' | 'strike' | 'atm' | 'otm', dte: number, expiryMode: 'fixed' | 'rolling') => {
     const { data, isLoading, hasError, error } = useSubmitRequest('volatility-query', defaultVoltility, {
         symbol,
         lookbackDays,
         delta: mode == 'delta' ? delta : null,
+        otmPct: mode == 'otm' ? otmPct : null,
         expiration: expiryMode == 'fixed' ? expiration : undefined,
         dte: expiryMode == 'rolling' ? dte : undefined,
         mode,

@@ -5,6 +5,7 @@ import { VolatilityResponse } from "@/lib/socket";
 type OptionsPricingTooltipData = {
     show: boolean;
     time: string;
+    spotPrice: number;
     callPrice: number;
     putPrice: number;
     straddle: number;
@@ -22,6 +23,7 @@ export const useOptionsPricingTooltip = (
     const emptyData = useMemo<OptionsPricingTooltipData>(() => ({
         show: false,
         time: "",
+        spotPrice: 0,
         callPrice: 0,
         putPrice: 0,
         straddle: 0,
@@ -65,6 +67,7 @@ export const useOptionsPricingTooltip = (
             setTooltipData({
                 show: true,
                 time: timeStr,
+                spotPrice: vol.close[ix],
                 callPrice: vol.cp[ix],
                 putPrice: vol.pp[ix],
                 straddle: vol.straddle[ix],

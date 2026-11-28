@@ -200,7 +200,7 @@ export const TVChart = ({ volatility }: { volatility: VolatilityResponse & { str
                     minWidth: 160,
                 }}
             >
-                <Typography variant="caption" sx={{ opacity: 0.7 }}>{tooltipData.time}</Typography>
+                <Typography variant="caption" sx={{ opacity: 0.7 }}>{tooltipData.time} ${tooltipData.spotPrice}</Typography>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 2, mt: 0.5 }}>
                     <Typography variant="body2" sx={{ color: callPriceColor }}>Call</Typography>
                     <Typography variant="body2" fontWeight="bold">${tooltipData.callPrice.toFixed(2)}</Typography>

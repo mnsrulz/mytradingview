@@ -62,12 +62,13 @@ const IVComponent = (props: { symbols: string[], symbol: string, onSymbolChange:
     const [dte, setDte] = useState(30);
     const { expirations, expiration, setExpiration, strike, setStrike } = useExpirations(symbol);
     const [delta, setDelta] = useState(25);
+    const [otmPct, setOtmPct] = useState(25);
     const [showTVChart, setShowTVChart] = useState(false);
     const [disabledDataPoints, setDisabledDataPoints] = useState<string[]>([]);
 
 
     const availableStrikes = expirations.find(k => k.expiration == expiration)?.strikes || [];
-    const { volatility, isLoading, hasError, error } = useOptionHistoricalVolatility(symbol, lookbackPeriod, delta, strike, expiration, mode as 'delta' | 'strike' | 'atm', dte, expiryMode);
+    const { volatility, isLoading, hasError, error } = useOptionHistoricalVolatility(symbol, lookbackPeriod, delta, strike, otmPct, expiration, mode as 'delta' | 'strike' | 'atm' | 'otm', dte, expiryMode);
     const theme = useTheme();
     const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
@@ -128,6 +129,7 @@ const IVComponent = (props: { symbols: string[], symbol: string, onSymbolChange:
                         <MenuItem key="delta" value="delta">DELTA</MenuItem>
                         <MenuItem key="strike" value="strike">STRIKE</MenuItem>
                         <MenuItem key="atm" value="atm">ATM</MenuItem>
+                        <MenuItem key="otm" value="otm">OTM</MenuItem>
                     </Select>
                 </FormControl>
                 {
@@ -144,6 +146,14 @@ const IVComponent = (props: { symbols: string[], symbol: string, onSymbolChange:
                         <InputLabel>STRIKES</InputLabel>
                         <Select id="strike" value={strike} label="STRIKE" onChange={(e) => setStrike(e.target.value as number)}>
                             {availableStrikes.map((d) => (<MenuItem key={d} value={d}>{d}</MenuItem>))}
+                        </Select>
+                    </FormControl>
+                }
+                {
+                    mode == 'otm' && <FormControl sx={{ minWidth: 80 }} size="small" >
+                        <InputLabel>OTM%</InputLabel>
+                        <Select id="otm" value={otmPct} label="OTM" onChange={(e) => setOtmPct(e.target.value as number)}>
+                            {[5, 10, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100].map((d) => (<MenuItem key={d} value={d}>{d}</MenuItem>))}
                         </Select>
                     </FormControl>
                 }
@@ -176,7 +186,7 @@ const IVComponent = (props: { symbols: string[], symbol: string, onSymbolChange:
                         <Box sx={{ width: '100%' }}>
                             {showTVChart ? <TVChart volatility={volatility} /> : <BasicChart volatility={volatility} disabledDataPoints={disabledDataPoints} setDisabledDataPoints={setDisabledDataPoints} />}
                             <Typography variant="caption" display="block" align="center" sx={{ mt: 1 }}>
-                                Implied Volatility and option contract pricing for {symbol} {mode == 'delta' ? `${delta}Δ` : mode == 'atm' ? 'at-the-money' : `$${strike} strike`} 
+                                Implied Volatility and option contract pricing for {symbol} {mode == 'delta' ? `${delta}Δ` : mode == 'atm' ? 'at-the-money' : `$${strike} strike`}
                                 options {expiryMode == 'fixed' ? `expiring on ${expiration}` : `with rolling ${dte} DTE`}
                             </Typography>
                         </Box>
